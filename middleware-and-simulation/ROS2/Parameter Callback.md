@@ -6,7 +6,7 @@ It takes the list **by reference**, so any changes made will affect what ultimat
 
 This callback is useful if one parameter is linked to another parameter, that if one changes, the other should change too. 
 ## 2. Set Parameter Callback
-Passed a list of **immutable** list of [[Parameters]] objects, and returns ``rcl_interfaces::msg::SetParametersResult`` class. This is a list with the dimension size the same as the passed parameters. This return type indicates whether the requested change was successful or not.
+Passed a list of **immutable** list of [[Node Parameters]] objects, and returns ``rcl_interfaces::msg::SetParametersResult`` class. This is a list with the dimension size the same as the passed parameters. This return type indicates whether the requested change was successful or not.
 
 This callback is still invoked before the actual parameter change, but the difference is, user can choose to accept or reject. 
 

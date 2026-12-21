@@ -1,0 +1,13 @@
+Fully Convolution Network builds on the idea of [[Convolutional Neural Networks (CNN)]]. The fundamental limitation with the classic structure of CNN was the **loss of dimensions**. Throughout the pooling layer and fully connected layer, the input matrix would often shrink to a vector, containing as output image class or pixel location or detection etc. This output format is fine and often intended for many cases, but cannot cover all of the use cases. 
+
+Sometimes we want the output back in the input dimensions, to overlay directly on top, for things like image segmentation. In such case, we must replace the fully connected layer from CNN as the end of the network with another layer which can **upsample and increase the dimension of the feature space**. For this, all layers must maintain spatial information (no flattening!) and the output will recover the original dimensionality. 
+
+## To Recover the Dimensions
+1. **Unpooling**
+One way CNN can reduce the dimension is through pooling, which can execute mechanics such as max. This is simply choosing the highest value in a grid, and only choosing to preserve that number. As we try to *un*pool, one strategy we can implement is to remember where the biggest values were in each grid, and putting the numbers there, then populating the rest of the grid (the same size as during pooling) to 0. This is better than nothing, but fundamentally cannot recover the information that was lost (other removed entries during pooling).
+2. **Deconvolution** OR **Transposed Convolution**
+Another way CNN reduce the dimension is through **strided convolution**, with kernel size bigger than 1x1. For convolved reductions, we can apply **Transposed Convolution** to increase the dimension. As opposed to the traditional convolution which applies multiplication in a one-to-one fashion with spatial consistency, transposed convolution applies multiplication on each kernel element with the input element fixed - as the diagram below. 
+![[Pasted image 20261014170732.png|463]]
+
+## Skip Connections
+The original paper that employed fully convolutional network - *Fully Convolutional Networks for Semantic Segmentation - Long et al 2014*, discusses the idea of **skip connections**. Basically, with acknowledging that pooling and convolution often decimates information in an image, it inevitably penalises the quality of the outcome after it has been upsampled back. So this explores the idea of convolving again from an earlier feature map with more rich information, to "meet in the middle" with the tiny dimension of final layer, to incorporate the original information as much as possible. This approach has been demonstrated to yield more accurate results in terms of semantic segmentation.
